@@ -1,0 +1,27 @@
+# Conhecimento: Fundamentos de Segurança
+
+## Vulnerabilidade, ameaça e risco
+
+Esses três termos são frequentemente confundidos, mas significam coisas diferentes:
+
+- **Vulnerabilidade** — uma falha ou fraqueza num sistema, código ou processo que pode ser explorada (ex.: uma query SQL construída por concatenação de string).
+- **Ameaça** — algo ou alguém com potencial de explorar uma vulnerabilidade (ex.: um atacante tentando SQL Injection, ou um malware automatizado varrendo a internet por formulários vulneráveis).
+- **Risco** — a combinação entre a probabilidade de uma ameaça explorar uma vulnerabilidade e o impacto que isso causaria. Risco é o que, na prática, orienta prioridade de correção: nem toda vulnerabilidade tem o mesmo risco.
+
+## A tríade CID (Confidencialidade, Integridade e Disponibilidade)
+
+Base de qualquer análise de segurança da informação:
+
+- **Confidencialidade** — garantir que a informação só é acessada por quem tem permissão (ex.: uma SQL Injection que vaza senhas de usuários quebra confidencialidade).
+- **Integridade** — garantir que a informação não é alterada de forma indevida (ex.: um ataque que permite alterar dados no banco via injeção quebra integridade).
+- **Disponibilidade** — garantir que o sistema/informação está acessível quando necessário (ex.: um ataque que derruba o banco de dados quebra disponibilidade).
+
+Uma vulnerabilidade pode afetar uma, duas ou as três pontas da tríade ao mesmo tempo — é por isso que a classificação de impacto deve sempre considerar as três.
+
+## Boas práticas gerais
+
+- **Nunca confiar em entrada do usuário** — toda entrada deve ser validada e tratada como potencialmente maliciosa.
+- **Consultas parametrizadas** no lugar de concatenação de string em comandos SQL.
+- **Princípio do menor privilégio** — contas e serviços devem ter só o acesso estritamente necessário.
+- **Defesa em profundidade** — múltiplas camadas de proteção, para que a falha de uma não comprometa o sistema inteiro.
+- **Perguntar antes de agir** — num cenário de infraestrutura real, nenhuma correção ou comando deve ser sugerido sem entender o contexto (produção vs. laboratório, dados envolvidos, quem tem acesso).
